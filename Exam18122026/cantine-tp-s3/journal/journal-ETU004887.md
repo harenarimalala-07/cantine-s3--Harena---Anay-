@@ -1,10 +1,10 @@
-# Journal de travail : ETU4887
+# Journal de travail : ETU004887
 
 - **Nom et prénom** : RABARIJAONA Harena Arimalala
-- **Numéro d'étudiant** : ETU4887
+- **Numéro d'étudiant** : ETU004887
 - **Rôle dans le binôme** : A
 - **Dépôt** : https://github.com/harenarimalala-07/cantine-s3--Harena---Anay-
-- **Binôme** : NOASOHAVINA Anay Brown Joseph (ETU4784)
+- **Binôme** : NOASOHAVINA Anay Brown Joseph (ETU004784)
 
 ## Journal des tâches
 
