@@ -5,7 +5,7 @@ declare(strict_types=1);
 require __DIR__ . '/../vendor/autoload.php';
 
 use App\Database;
-
+//Début du fichier et route GET / (déjà fournis)
 Flight::set('flight.views.path', __DIR__ . '/../views');
 
 // Page d'accueil : formulaire de réservation et liste des réservations.
@@ -25,6 +25,7 @@ Flight::route('GET /', function () {
 // Vos routes sont à ajouter ici, avant Flight::start() (voir ENONCE.md).
 // ---------- Fonctions utilitaires (règles communes) ----------
 
+//Fonctions afficher, lireDate, ecartJours (utilisées par R2)
 // Réaffiche la page avec un message (succès ou erreur).
 function afficher(string $message, string $type, array $saisie, string $dateJour): void
 {
