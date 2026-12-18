@@ -88,9 +88,9 @@ Cherchez une méthode avec `intdiv` ou avec `%` (le reste de la division), puis 
 
 ### Niveau 1
 
-1. 
-2. 
-3. 
+1. Pourquoi ne pas compter sur les contrôles du navigateur ? Les contrôles du navigateur se contournent facilement : on peut modifier la page, désactiver le JavaScript ou envoyer la requête directement (avec curl par exemple). Certains navigateurs affichent aussi les dates ou les nombres dans un autre format. Le serveur reçoit donc n'importe quel texte et doit tout revérifier lui-même.
+2. Où est appliquée la règle sur les annulées ? Elle est dans la requête SQL de R4 : WHERE statut = 'confirmee'. Sans cette condition, les réservations annulées compteraient dans les couverts déjà réservés. Mme Hanta verrait des refus « plus assez de places » alors que la cuisine est libre. Exemple : le cas N1-22 serait refusé au lieu d'être accepté, car la réservation annulée n° 4 de 50 couverts compterait encore.
+3. Pourquoi un ordre fixe ? Avec un ordre fixe, une même saisie donne toujours le même message, et le premier refus s'affiche seul. Exemple : couverts « abc » et date « 2026-02-30 » violent R1 et R2. C'est R1 qui s'affiche, car R1 est contrôlée avant R2. Autre intérêt : R3 et R4 ont besoin de dates valides, donc R2 doit passer avant elles.
 
 ### Niveau 2
 
