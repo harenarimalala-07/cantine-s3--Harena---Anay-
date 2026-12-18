@@ -94,9 +94,17 @@ Cherchez une méthode avec `intdiv` ou avec `%` (le reste de la division), puis 
 
 ### Niveau 2
 
-1. 
-2. 
-3. 
 
+1. **Pourquoi utiliser les requêtes préparées avec PDO ?**
+
+Les requêtes préparées permettent de séparer la commande SQL des valeurs envoyées par l'utilisateur. Cela évite de mettre directement les données dans la requête et permet de mieux protéger l'application contre les injections SQL. C'est aussi plus propre pour faire des recherches ou des modifications dans la base de données.
+
+2. **Pourquoi vérifier les dates avec DateTime au lieu de vérifier seulement leur format ?**
+
+Parce qu'une date peut avoir le bon format sans être une vraie date. Par exemple, `2026-02-30` ressemble à une date correcte, mais le 30 février n'existe pas. Avec `DateTime`, on peut vérifier si la date existe réellement avant de l'utiliser dans les calculs ou dans la base de données.
+
+3. **Pourquoi utiliser des nombres entiers pour calculer les montants d'argent ?**
+
+On utilise les nombres entiers pour éviter les erreurs de précision qui peuvent arriver avec les nombres décimaux en programmation. Par exemple, pour calculer un pourcentage ou arrondir un montant à la centaine supérieure, on peut utiliser `intdiv` et le reste de la division avec `%`. Cela permet d'obtenir des résultats plus fiables.
 
 
