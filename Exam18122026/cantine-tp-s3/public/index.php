@@ -80,6 +80,7 @@ Flight::route('POST /reserver', function () {
     if (!ctype_digit($couverts) || (int) $couverts < 1 || (int) $couverts > 50) {
         return $refus('R1 : le nombre de couverts doit être un entier de 1 à 50.');
     }
+    //R3 et R4 : délai et disponibilité
     $st = $pdo->prepare('SELECT COUNT(*) FROM menus WHERE code = :c');
     $st->execute([':c' => $menu]);
     if ((int) $st->fetchColumn() === 0) {
