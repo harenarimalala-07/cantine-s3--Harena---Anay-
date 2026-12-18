@@ -146,6 +146,17 @@ Flight::route('POST /reserver', function () {
         }
         $j->modify('+1 day');
     }
+        // ----- B1 : pas de chevauchement pour un même client -----
+    $st = $pdo->prepare(
+        "SELECT client FROM reservations
+         WHERE statut = 'confirmee' AND date_debut <= :fin AND date_fin >= :debut"
+    );
+    $st->execute([':fin' => $finTxt, ':debut' => $debutTxt]);
+    foreach ($st->fetchAll() as $autre) {
+        if (mb_strtolower($autre['client']) === mb_strtolower($client)) {
+            return $refus('B1 : ce client a déjà une réservation confirmée qui chevauche ces dates.');
+        }
+    }
 
     // ----- Calcul du montant (R5, R6, R7) -----
     $st = $pdo->prepare('SELECT prix FROM menus WHERE code = :c');
